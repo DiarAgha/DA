@@ -4,115 +4,142 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#07070c;font-family:Inter,'Inter Display',sans-serif;color:#fff}
 #bg{position:absolute;inset:0}
-.scene{position:absolute;inset:0;padding:140px 90px;display:flex;flex-direction:column;justify-content:center;opacity:0}
-.kicker{font-size:34px;letter-spacing:8px;text-transform:uppercase;font-weight:600;opacity:.75}
+.scene{position:absolute;left:0;right:0;top:0;height:1560px;padding:120px 80px 0;display:flex;flex-direction:column;justify-content:center;opacity:0}
+.kicker{font-size:32px;letter-spacing:7px;text-transform:uppercase;font-weight:600;opacity:.8}
 .big{font-family:'Inter Display',Inter;font-weight:800;line-height:.95;letter-spacing:-3px}
-.pill{display:inline-block;padding:14px 30px;border-radius:999px;font-size:34px;font-weight:600;margin:0 14px 18px 0}
-.stat{border-radius:32px;padding:34px 40px;margin-bottom:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
-.stat b{display:block;font-family:'Inter Display';font-size:84px;font-weight:800;letter-spacing:-2px;line-height:1}
-.stat span{font-size:34px;opacity:.8}
-.num{position:absolute;top:120px;right:90px;font-family:'Inter Display';font-weight:800;font-size:220px;opacity:.08}
-.src{position:absolute;bottom:70px;left:90px;right:90px;font-size:24px;opacity:.45}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.stat{border-radius:28px;padding:28px 32px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);opacity:0}
+.stat b{display:block;font-family:'Inter Display';font-size:64px;font-weight:800;letter-spacing:-2px;line-height:1.05}
+.stat span{display:block;font-size:28px;opacity:.82;margin-top:6px;line-height:1.25}
+.stat.on{box-shadow:0 0 0 3px var(--c),0 0 60px -10px var(--c)}
+.num{position:absolute;top:110px;right:80px;font-family:'Inter Display';font-weight:800;font-size:200px;opacity:.08}
+.pills{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.pill{padding:14px 26px;border-radius:999px;font-size:30px;font-weight:700;opacity:0}
+.src{position:absolute;top:60px;left:80px;font-size:22px;opacity:.4}
+#cap{position:absolute;left:60px;right:60px;top:1600px;height:250px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Inter Display';font-weight:700;font-size:50px;line-height:1.22;letter-spacing:-.5px}
+#cap .w{opacity:.32}#cap .w.r{opacity:1}#cap .w.cur{color:var(--hl)}
+#bar{position:absolute;left:0;top:0;height:8px;background:linear-gradient(90deg,#4de0ff,#ffb84d,#ff5e8a)}
 </style></head><body>
 <canvas id="bg" width="1080" height="1920"></canvas>
+<div id="bar"></div>
 
-<!-- INTRO -->
-<div class="scene" id="s0" style="justify-content:center">
-  <div class="kicker" id="i1">Dec 15, 2026 · AI drop</div>
-  <div class="big" id="i2" style="font-size:190px;margin-top:40px">3 new<br>models.</div>
-  <div class="big" id="i3" style="font-size:96px;margin-top:40px;background:linear-gradient(90deg,#ff5e8a,#ffb84d,#4de0ff);-webkit-background-clip:text;color:transparent">1 day.</div>
-  <div id="i4" style="margin-top:70px;font-size:42px;opacity:.85">Sound · Music · Video</div>
-</div>
-
-<!-- MIRELO -->
-<div class="scene" id="s1">
-  <div class="num">01</div>
-  <div class="kicker" style="color:#4de0ff">Sound effects for video</div>
-  <div class="big" style="font-size:150px;margin-top:30px">Mirelo<br>SFX 2.1</div>
-  <canvas id="wave" width="900" height="420" style="margin:60px 0 40px"></canvas>
-  <div class="stat m"><b style="color:#4de0ff">STEREO</b><span>First Mirelo SFX model with separate left + right channels</span></div>
-  <div class="stat m"><b>Video → SFX</b><span>Upgraded base model · live on Mirelo &amp; Runway</span></div>
-  <div class="src">Source: mirelo.ai</div>
-</div>
-
-<!-- LYRIA -->
-<div class="scene" id="s2">
-  <div class="num">02</div>
-  <div class="kicker" style="color:#ffb84d">Google DeepMind · Music</div>
-  <div class="big" style="font-size:170px;margin-top:30px">Lyria 4</div>
-  <div style="font-size:40px;margin-top:20px;opacity:.85">Plans the song <i>before</i> it plays a note</div>
-  <div id="tl" style="display:flex;gap:10px;margin:56px 0 48px;height:150px"></div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
-    <div class="stat l"><b style="color:#ffb84d">5 min</b><span>max track (min 45s)</span></div>
-    <div class="stat l"><b>48 kHz</b><span>stereo output</span></div>
-    <div class="stat l"><b style="color:#ffb84d">~$0.10</b><span>per song (API)</span></div>
-    <div class="stat l"><b>Stems</b><span>edit one part, keep the rest</span></div>
+<div class="scene" id="s0">
+  <div class="kicker x" data-s="i0">Dec 15, 2026 · AI drop</div>
+  <div class="big x" data-s="i0" style="font-size:190px;margin-top:40px">3 new<br>models.</div>
+  <div class="big x" data-s="i0" style="font-size:100px;margin-top:36px;background:linear-gradient(90deg,#ff5e8a,#ffb84d,#4de0ff);-webkit-background-clip:text;color:transparent">1 day.</div>
+  <div class="pills">
+    <div class="pill" data-s="i1" style="background:#4de0ff;color:#002a33">🔊 Sound</div>
+    <div class="pill" data-s="i1" style="background:#ffb84d;color:#331f00">🎵 Music</div>
+    <div class="pill" data-s="i1" style="background:#ff5e8a;color:#33000e">🎬 Video</div>
   </div>
-  <div class="src">Every track SynthID-watermarked · Source: blog.google, Gemini API docs</div>
 </div>
 
-<!-- TOPAZ -->
-<div class="scene" id="s3">
-  <div class="num">03</div>
-  <div class="kicker" style="color:#ff5e8a">Topaz Labs · Astra · Upscaling</div>
-  <div class="big" style="font-size:150px;margin-top:30px">Starlight<br>2.7</div>
-  <canvas id="px" width="900" height="520" style="margin:56px 0 40px;border-radius:28px"></canvas>
-  <div class="stat t"><b style="color:#ff5e8a">→ 4K</b><span>Diffusion upscaling with better faces, skin &amp; texture</span></div>
-  <div class="stat t"><b>Less ghosting</b><span>Smoother motion · replaces Starlight Precise 2.6</span></div>
-  <div class="src">Source: developer.topazlabs.com</div>
-</div>
-
-<!-- OUTRO -->
-<div class="scene" id="s4" style="justify-content:center">
-  <div class="kicker">Today's AI stack</div>
-  <div style="margin-top:60px">
-    <div class="big o" style="font-size:110px;color:#4de0ff">🔊 Mirelo SFX 2.1</div>
-    <div class="big o" style="font-size:110px;color:#ffb84d;margin-top:40px">🎵 Lyria 4</div>
-    <div class="big o" style="font-size:110px;color:#ff5e8a;margin-top:40px">🎬 Starlight 2.7</div>
+<div class="scene" id="s1" style="--c:#4de0ff">
+  <div class="src">Source: mirelo.ai</div><div class="num">01</div>
+  <div class="kicker x" data-s="m0" style="color:#4de0ff">AI sound effects for video</div>
+  <div class="big x" data-s="m0" style="font-size:140px;margin-top:24px">Mirelo<br>SFX 2.1</div>
+  <canvas id="wave" width="920" height="300" style="margin:44px 0 36px"></canvas>
+  <div class="grid">
+    <div class="stat" data-s="m1"><b>Video → SFX</b><span>Silent clips get matching sound effects</span></div>
+    <div class="stat" data-s="m2"><b style="color:#4de0ff">Stereo</b><span>First Mirelo SFX model with separate L / R channels</span></div>
+    <div class="stat" data-s="m3"><b>New base</b><span>Upgraded core model under the hood</span></div>
+    <div class="stat" data-s="m4"><b style="color:#4de0ff">Runway</b><span>Live on Mirelo, the Runway app &amp; Runway Dev API</span></div>
   </div>
-  <div class="big o" style="font-size:64px;margin-top:100px;opacity:.9">Which one are you trying first?</div>
 </div>
 
+<div class="scene" id="s2" style="--c:#ffb84d">
+  <div class="src">Sources: blog.google · Gemini API docs</div><div class="num">02</div>
+  <div class="kicker x" data-s="l0" style="color:#ffb84d">Google DeepMind · Music</div>
+  <div class="big x" data-s="l0" style="font-size:150px;margin-top:24px">Lyria 4</div>
+  <div id="tl" style="display:flex;gap:8px;margin:40px 0 34px;height:120px"></div>
+  <div class="grid">
+    <div class="stat" data-s="l2"><b style="color:#ffb84d">45s–5min</b><span>Full songs, planned before rendering</span></div>
+    <div class="stat" data-s="l2"><b>48 kHz</b><span>Stereo output</span></div>
+    <div class="stat" data-s="l3"><b style="color:#ffb84d">5–20s</b><span>Audio style reference</span></div>
+    <div class="stat" data-s="l3"><b>Stem edits</b><span>Swap drums or bass, keep the rest</span></div>
+    <div class="stat" data-s="l4"><b style="color:#ffb84d">~$0.10</b><span>Per full song (Gemini API)</span></div>
+    <div class="stat" data-s="l4"><b>SynthID</b><span>Invisible watermark on every track</span></div>
+  </div>
+  <div class="pills">
+    <div class="pill" data-s="l5" style="background:rgba(255,184,77,.18);border:2px solid #ffb84d">Flow Music</div>
+    <div class="pill" data-s="l5" style="background:rgba(255,184,77,.18);border:2px solid #ffb84d">AI Studio</div>
+    <div class="pill" data-s="l5" style="background:rgba(255,184,77,.18);border:2px solid #ffb84d">Gemini app · Ultra</div>
+  </div>
+</div>
+
+<div class="scene" id="s3" style="--c:#ff5e8a">
+  <div class="src">Sources: developer.topazlabs.com · topazlabs.com</div><div class="num">03</div>
+  <div class="kicker x" data-s="t0" style="color:#ff5e8a">Topaz Labs · Astra upscaler</div>
+  <div class="big x" data-s="t0" style="font-size:140px;margin-top:24px">Starlight<br>2.7</div>
+  <canvas id="px" width="920" height="400" style="margin:40px 0 34px;border-radius:26px"></canvas>
+  <div class="grid">
+    <div class="stat" data-s="t1"><b style="color:#ff5e8a">→ 4K</b><span>Diffusion upscaling: natural faces, skin &amp; texture</span></div>
+    <div class="stat" data-s="t2"><b>Less ghosting</b><span>Cleaner fast motion, no frame blending or color bleed</span></div>
+    <div class="stat" data-s="t3"><b style="color:#ff5e8a">Replaces 2.6</b><span>Starlight Precise 2.6, at the same price per frame</span></div>
+    <div class="stat" data-s="t4"><b>Cloud</b><span>Web app + API (incl. Runware)</span></div>
+  </div>
+</div>
+
+<div class="scene" id="s4">
+  <div class="kicker x" data-s="o0">Today's AI stack</div>
+  <div style="margin-top:56px">
+    <div class="big x" data-s="o0" style="font-size:108px;color:#4de0ff">🔊 Mirelo SFX 2.1</div>
+    <div class="big x" data-s="o0" style="font-size:108px;color:#ffb84d;margin-top:40px">🎵 Lyria 4</div>
+    <div class="big x" data-s="o0" style="font-size:108px;color:#ff5e8a;margin-top:40px">🎬 Starlight 2.7</div>
+  </div>
+  <div class="big x" data-s="o1" style="font-size:72px;margin-top:100px">Which one are you<br>trying first? 👇</div>
+</div>
+
+<div id="cap"></div>
+<script src="timings.js"></script>
 <script>
-const D=[0,3,8.5,14,19.5,23]; // scene start times; end 23s
-const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
-const clamp=x=>Math.max(0,Math.min(1,x));
 const $=id=>document.getElementById(id);
-// timeline blocks for Lyria
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3), clamp=x=>Math.max(0,Math.min(1,x));
+const byId={};T.forEach(s=>byId[s.id]=s);
+const SC=[0,1,2,3,4].map(i=>{const ss=T.filter(s=>s.scene===i);return ss[0].start-(i?0.45:0.6)});SC.push(DURATION);
+const HL=['#ffffff','#4de0ff','#ffb84d','#ff5e8a','#ffffff'];
+// Lyria timeline
 const secs=[['Intro',1],['Verse',2],['Chorus',1.6],['Verse',2],['Bridge',1.2],['Chorus',1.6],['Outro',1]];
 const cols=['#ffcf7a','#ffb84d','#ff8f4d','#ffb84d','#ffd9a0','#ff8f4d','#ffcf7a'];
-secs.forEach((s,i)=>{const d=document.createElement('div');d.textContent=s[0];d.style.cssText=`flex:${s[1]};background:${cols[i]};border-radius:18px;color:#1a1000;font-weight:700;font-size:24px;display:flex;align-items:flex-end;padding:12px;transform-origin:bottom`;d.className='blk';$('tl').appendChild(d)});
-function sceneAlpha(i,t){const a=D[i],b=D[i+1];return clamp((t-a)/.35)*clamp((b-t)/.35)}
-function bg(t){const c=$('bg').getContext('2d');c.fillStyle='#07070c';c.fillRect(0,0,1080,1920);
- const hues=[['#6a3cff','#ff3c8a'],['#00a3ff','#3cffd2'],['#ff9a3c','#ff3c5e'],['#ff3c8a','#8a3cff'],['#6a3cff','#3cc8ff']];
- let si=0;for(let i=0;i<5;i++)if(t>=D[i])si=i;const h=hues[si];
- for(let k=0;k<2;k++){const x=540+Math.sin(t*.6+k*3)*380,y=(k?1500:420)+Math.cos(t*.5+k)*200;
-  const g=c.createRadialGradient(x,y,0,x,y,700);g.addColorStop(0,h[k]+'55');g.addColorStop(1,'#07070c00');c.fillStyle=g;c.fillRect(0,0,1080,1920)}
+secs.forEach((s,i)=>{const d=document.createElement('div');d.textContent=s[0];d.className='blk';d.style.cssText=`flex:${s[1]};background:${cols[i]};border-radius:16px;color:#1a1000;font-weight:700;font-size:22px;display:flex;align-items:flex-end;padding:10px;transform-origin:bottom`;$('tl').appendChild(d)});
+// captions: pre-split words
+T.forEach(s=>s.words=s.text.split(' '));
+function bg(t,si){const c=$('bg').getContext('2d');c.fillStyle='#07070c';c.fillRect(0,0,1080,1920);
+ const hues=[['#6a3cff','#ff3c8a'],['#00a3ff','#3cffd2'],['#ff9a3c','#ff3c5e'],['#ff3c8a','#8a3cff'],['#6a3cff','#3cc8ff']][si];
+ for(let k=0;k<2;k++){const x=540+Math.sin(t*.5+k*3)*380,y=(k?1450:420)+Math.cos(t*.4+k)*200;
+  const g=c.createRadialGradient(x,y,0,x,y,720);g.addColorStop(0,hues[k]+'50');g.addColorStop(1,'#07070c00');c.fillStyle=g;c.fillRect(0,0,1080,1920)}
  c.strokeStyle='rgba(255,255,255,.04)';c.lineWidth=1;for(let x=0;x<1080;x+=60){c.beginPath();c.moveTo(x,0);c.lineTo(x,1920);c.stroke()}
- for(let y=(t*40)%60;y<1920;y+=60){c.beginPath();c.moveTo(0,y);c.lineTo(1080,y);c.stroke()}}
-function wave(t){const c=$('wave').getContext('2d');c.clearRect(0,0,900,420);
- [['L',105,'#4de0ff',0],['R',315,'#a8f3ff',1.7]].forEach(([lab,cy,col,ph])=>{
-  c.fillStyle=col;c.font='700 30px Inter';c.fillText(lab,0,cy+10);
-  for(let i=0;i<70;i++){const x=60+i*12;const env=Math.abs(Math.sin(i*.21+t*3+ph))*Math.abs(Math.sin(i*.07-t*1.3+ph))+.08;
-   const h=env*170*ease((t-D[1]-.3)*2-(i/70));c.fillRect(x,cy-h/2,7,h)}})}
-function pix(t){const c=$('px').getContext('2d');const p=ease((t-D[3]-1)/2.6);const W=900,H=520;
- const block=Math.max(1,Math.round(60*(1-p)));
+ for(let y=(t*40)%60;y<1920;y+=60){c.beginPath();c.moveTo(0,y);c.lineTo(1080,y);c.stroke()}
+ const gr=c.createLinearGradient(0,1540,0,1920);gr.addColorStop(0,'#07070c00');gr.addColorStop(.3,'#07070ccc');gr.addColorStop(1,'#07070c');c.fillStyle=gr;c.fillRect(0,1540,1080,380)}
+function wave(t){const c=$('wave').getContext('2d');c.clearRect(0,0,920,300);const st=byId.m2.start;const split=ease((t-st)/.8);
+ [['L',75,'#4de0ff',0],['R',225,'#a8f3ff',1.7]].forEach(([lab,cy,col,ph],ch)=>{
+  c.globalAlpha=split*.9+.1*(ch===0);c.fillStyle=col;c.font='700 30px Inter';if(split>.05)c.fillText(lab,0,cy+10);c.globalAlpha=1;
+  const yy=150+(cy-150)*split;
+  for(let i=0;i<72;i++){const x=50+i*12;const env=Math.abs(Math.sin(i*.21+t*3+ph*split))*Math.abs(Math.sin(i*.07-t*1.3+ph*split))+.08;
+   const h=env*(110+30*(1-split))*ease((t-SC[1]-.3)*2-(i/72));c.fillStyle=col;c.fillRect(x,yy-h/2,7,h)}})}
+function pix(t){const c=$('px').getContext('2d');const p=ease((t-byId.t1.start-.3)/3.5);const W=920,H=400;
+ const block=Math.max(1,Math.round(56*(1-p)));
  for(let y=0;y<H;y+=block)for(let x=0;x<W;x+=block){const cx=x+block/2,cy=y+block/2;
-  const v=Math.sin(cx*.018+t*.4)*Math.cos(cy*.02)+Math.sin(Math.hypot(cx-450,cy-260)*.035-t);
-  const r=150+80*Math.sin(v*2),g=60+60*Math.cos(v*1.5),b=140+100*Math.sin(v+1);
-  c.fillStyle=`rgb(${r|0},${g|0},${b|0})`;c.fillRect(x,y,block,block)}
- const sx=W*p;c.fillStyle='#fff';c.fillRect(sx-3,0,6,H);
- c.font='800 40px Inter Display';c.fillStyle='rgba(0,0,0,.55)';c.fillRect(20,20,200,64);c.fillRect(W-170,20,150,64);
- c.fillStyle='#fff';c.fillText(p<.99?'LOW-RES':'SHARP',36,66);c.fillText(p>.05?'4K':'—',W-130,66)}
-function stagger(sel,i,t,step=.18,start=.5){document.querySelectorAll(sel).forEach((e,k)=>{const q=ease((t-D[i]-start-k*step)/.5);e.style.opacity=q;e.style.transform=`translateY(${(1-q)*60}px)`})}
-window.setTime=function(t){bg(t);
- for(let i=0;i<5;i++){const s=$('s'+i);const a=sceneAlpha(i,t);s.style.opacity=a;s.style.transform=`scale(${1+.04*(1-a)})`}
- ['i1','i2','i3','i4'].forEach((id,k)=>{const q=ease((t-.15-k*.45)/.5);$(id).style.opacity=q;$(id).style.transform=`translateY(${(1-q)*80}px)`});
- if(t>D[1]-.5&&t<D[2]+.5){wave(t);stagger('.m',1,t,.35,1.6)}
- if(t>D[2]-.5&&t<D[3]+.5){document.querySelectorAll('.blk').forEach((e,k)=>{const q=ease((t-D[2]-1.2-k*.15)/.4);e.style.transform=`scaleY(${q})`;e.style.opacity=q});stagger('.l',2,t,.3,2.3)}
- if(t>D[3]-.5&&t<D[4]+.5){pix(t);stagger('.t',3,t,.35,2.2)}
- stagger('.o',4,t,.3,.3);
-};
-window.DURATION=D[5];
+  const v=Math.sin(cx*.018+t*.4)*Math.cos(cy*.02)+Math.sin(Math.hypot(cx-460,cy-200)*.035-t);
+  c.fillStyle=`rgb(${150+80*Math.sin(v*2)|0},${60+60*Math.cos(v*1.5)|0},${140+100*Math.sin(v+1)|0})`;c.fillRect(x,y,block,block)}
+ c.fillStyle='#fff';c.fillRect(W*p-3,0,6,H);
+ c.font='800 36px Inter Display';c.fillStyle='rgba(0,0,0,.55)';c.fillRect(18,18,210,60);c.fillRect(W-130,18,112,60);
+ c.fillStyle='#fff';c.fillText(p<.99?'LOW-RES':'SHARP',32,61);c.fillText(p>.05?'4K':'SD',W-110,61)}
+function caption(t,si){let cur=null;for(const s of T)if(t>=s.start-.05&&t<=s.end+.35)cur=s;
+ const el=$('cap');el.style.setProperty('--hl',HL[si]);if(!cur){el.style.opacity=0;return}
+ el.style.opacity=clamp((t-cur.start+.15)/.15);
+ const n=cur.words.length,chars=cur.words.map(w=>w.length+1),tot=chars.reduce((a,b)=>a+b);
+ const prog=clamp((t-cur.start)/(cur.end-cur.start))*tot;let acc=0,html='';
+ cur.words.forEach((w,k)=>{const cls=prog>=acc?'w r'+(prog<acc+chars[k]?' cur':''):'w';html+=`<span class="${cls}">${w}</span> `;acc+=chars[k]});
+ el.innerHTML="<div>"+html+"</div>"}
+window.setTime=function(t){let si=0;for(let i=0;i<5;i++)if(t>=SC[i])si=i;bg(t,si);$('bar').style.width=(t/DURATION*1080)+'px';
+ for(let i=0;i<5;i++){const a=clamp((t-SC[i])/.35)*clamp((SC[i+1]-t)/.35)*(i==4?1:1);const s=$('s'+i);s.style.opacity=i==4?clamp((t-SC[i])/.35):a;s.style.transform=`scale(${1+.04*(1-s.style.opacity)})`}
+ document.querySelectorAll('[data-s]').forEach(e=>{const s=byId[e.dataset.s];const sibs=[...document.querySelectorAll(`[data-s="${e.dataset.s}"]`)];const k=sibs.indexOf(e);
+  const q=ease((t-s.start+.1-k*.18)/.45);e.style.opacity=q;e.style.transform=`translateY(${(1-q)*50}px)`;
+  if(e.classList.contains('stat'))e.classList.toggle('on',t>=s.start&&t<=s.end+.2)});
+ if(t>SC[1]-.5&&t<SC[2]+.5)wave(t);
+ if(t>SC[2]-.5&&t<SC[3]+.5)document.querySelectorAll('.blk').forEach((e,k)=>{const q=ease((t-byId.l1.start-.3-k*.22)/.4);e.style.transform=`scaleY(${q})`;e.style.opacity=q});
+ if(t>SC[3]-.5&&t<SC[4]+.5)pix(t);
+ caption(t,si)};
 setTime(0);
 </script></body></html>

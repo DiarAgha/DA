@@ -1,0 +1,22 @@
+[
+ {"scene":0,"id":"i0","text":"Three new AI models dropped today.","say":"Three new A.I. models dropped today."},
+ {"scene":0,"id":"i1","text":"One for sound, one for music, and one for video.","say":"One for sound, one for music, and one for video."},
+ {"scene":1,"id":"m0","text":"First up: Mirelo SFX 2.1.","say":"First up: Mirelo, S F X, two point one."},
+ {"scene":1,"id":"m1","text":"It turns silent video into matching sound effects.","say":"It turns silent video into matching sound effects."},
+ {"scene":1,"id":"m2","text":"2.1 is its first model with true stereo: separate left and right channels.","say":"Two point one is its first model with true stereo: separate left and right channels."},
+ {"scene":1,"id":"m3","text":"It also ships an upgraded base model.","say":"It also ships an upgraded base model."},
+ {"scene":1,"id":"m4","text":"It's live now on Mirelo, and inside Runway's app and developer API.","say":"It's live now on Mirelo, and inside Runway's app and developer A.P.I."},
+ {"scene":2,"id":"l0","text":"Next: Google DeepMind's Lyria 4.","say":"Next: Google DeepMind's Lyria four."},
+ {"scene":2,"id":"l1","text":"Before making a sound, it plans the whole song, a timestamped outline from intro to outro.","say":"Before making a sound, it plans the whole song: a time-stamped outline, from intro to outro."},
+ {"scene":2,"id":"l2","text":"Tracks run from 45 seconds to 5 minutes, in 48 kHz stereo.","say":"Tracks run from forty-five seconds to five minutes, in forty-eight kilohertz stereo."},
+ {"scene":2,"id":"l3","text":"Give it a 5 to 20 second style reference, or edit one stem, like drums, without regenerating the rest.","say":"Give it a five to twenty second style reference, or edit one stem, like drums, without regenerating the rest."},
+ {"scene":2,"id":"l4","text":"In the Gemini API a full song costs about 10 cents, and every track carries an invisible SynthID watermark.","say":"In the Gemini A.P.I., a full song costs about ten cents, and every track carries an invisible Synth I.D. watermark."},
+ {"scene":2,"id":"l5","text":"It's live in Flow Music, AI Studio, and the Gemini app for Ultra subscribers.","say":"It's live in Flow Music, A.I. Studio, and the Gemini app for Ultra subscribers."},
+ {"scene":3,"id":"t0","text":"Finally: Topaz Labs' Starlight 2.7, the newest model in its Astra upscaler.","say":"Finally: Topaz Labs' Starlight two point seven, the newest model in its Astra upscaler."},
+ {"scene":3,"id":"t1","text":"It's a diffusion model that takes footage up to 4K, with more natural faces, skin and texture.","say":"It's a diffusion model that takes footage up to four K, with more natural faces, skin, and texture."},
+ {"scene":3,"id":"t2","text":"The big upgrade: less ghosting, frame blending and color bleeding in fast motion.","say":"The big upgrade: less ghosting, frame blending, and color bleeding in fast motion."},
+ {"scene":3,"id":"t3","text":"It replaces Starlight Precise 2.6, at the same price per frame.","say":"It replaces Starlight Precise two point six, at the same price per frame."},
+ {"scene":3,"id":"t4","text":"And it runs in the cloud, on the web and through the API.","say":"And it runs in the cloud, on the web, and through the A.P.I."},
+ {"scene":4,"id":"o0","text":"Sound, music and video, all leveling up on the same day.","say":"Sound, music, and video, all leveling up on the same day."},
+ {"scene":4,"id":"o1","text":"Which one are you trying first?","say":"Which one are you trying first?"}
+]
