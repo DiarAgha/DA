@@ -1,0 +1,3 @@
+node_modules
+out/*
+!out/ticket-krd-film-20s.mp4
