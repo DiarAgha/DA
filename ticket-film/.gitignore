@@ -2,3 +2,5 @@ node_modules
 out/*
 !out/ticket-krd-film-20s.mp4
 !out/ticket-krd-film-24s.mp4
+out/saas/
+!out/ticket-krd-saas-vertical-35s.mp4
