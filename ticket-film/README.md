@@ -17,3 +17,7 @@ The screen is the logo mark → concert tickets → the real site, switched from
 Logo, colours, fonts, photos and most copy come from the live site. Placeholders: seat numbers and the closing line "See you there" in three languages.
 Fonts: Bricolage Grotesque, DM Sans, Noto Sans Arabic (SIL OFL). 3D: three.js. QR: qrcode-generator (encodes https://ticket.krd).
 The first version (own palette, 20s) is `out/ticket-krd-film-20s.mp4`; its source is in the git history.
+
+## Vertical SaaS cut (1080×1920, 35 s)
+`saas.html` + `saas.js` (film), `saas-audio.py` (soundtrack, writes `out/saas/audio.wav`). Final: `out/ticket-krd-saas-vertical-35s.mp4`.
+`node render.mjs --page saas.html --dir saas --dur 35 --frames-only --fps 60 --sub 5 --workers 4`
