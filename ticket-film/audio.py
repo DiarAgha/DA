@@ -2,11 +2,15 @@
 import numpy as np, sys
 from scipy.signal import butter, sosfilt, fftconvolve
 from scipy.io import wavfile
-SR=48000; DUR=20.0; N=int(SR*DUR); rng=np.random.default_rng(21)
+SR=48000; DUR=24.0; N=int(SR*DUR); rng=np.random.default_rng(21)
 bus={k:np.zeros((N+SR*4,2)) for k in('drum','mus','sfx','rev')}
 T=lambda d:np.arange(int(d*SR))/SR
 def filt(x,kind,f,o=2): return sosfilt(butter(o,np.array(f)/(SR/2),kind,output='sos'),x)
-def put(b,beat,x,g=1,pan=0,rev=0):
+def put(b,beat,x,g=1,pan=0,rev=0,raw=False):
+    # the picture holds for 4 beats at beat 16 (cursor browsing the row): groove bar 12-16 repeats there, everything later shifts
+    if not raw:
+        if b!='sfx' and 12<=beat<16: put(b,beat+4,x,g,pan,rev,True)
+        if beat>=16-1e-6: beat+=4
     i=int(round(beat*.5*SR)); 
     if i<0: x=x[-i:]; i=0
     a=(pan+1)*np.pi/4; st=np.stack([x*np.cos(a),x*np.sin(a)],1)*g*1.414; n=min(len(x),len(bus[b])-i); bus[b][i:i+n]+=st[:n]
@@ -80,18 +84,21 @@ for j,bar in enumerate(range(4,36,4)):
 for b,ns in((0,(0,7,12)),(1,(1,8,13)),(2,(0,7,12)),(5,(0,3,7)),(7,(1,5,8)),(9,(0,3,7)),(10,(1,5,8)),(11,(3,7,10)),(24,(0,3,7)),(30,(1,5,8))): put('mus',b,stab([m(D+n) for n in ns]),.75,rev=.3)
 for i,n in enumerate((0,1,3,5,7,8,10,12)): put('mus',3+i*.125,pluck(m(D+n),.4,.9),.5,rev=.2)
 for k,(b,ns) in enumerate(((36,(-24,-12,-5,0,4,7,12)),)):   # Kurd resolves to a bright major chord on the logo
-    for i,n in enumerate(ns): put('mus',b+i*.03,pluck(m(D+n),3.2,.8),.55,pan=(i-3)*.15,rev=.45)
-    put('mus',b,stab([m(D+n) for n in(-12,-5,0,4,7)],1.6,3200),.8,rev=.5); put('mus',b,bass(m(D-24),1.7),.8)
-for b,n in((36.95,7),(37.17,12),(37.4,16)): put('mus',b,pluck(m(D+n),1.6,1),.5,rev=.5)
-for b,k in((36,Dm),(36.5,Ka),(36.75,Ka),(37,Tk),(37.5,Dm),(38,Tk),(38,Dm)): put('drum',b,k,.6,rev=.3)
+    for i,n in enumerate(ns): put('mus',b+i*.03,pluck(m(D+n),4.2,.8),.55,pan=(i-3)*.15,rev=.45)
+    put('mus',b,stab([m(D+n) for n in(-12,-5,0,4,7)],2.4,3200),.8,rev=.5); put('mus',b,bass(m(D-24),1.7),.8)
+for b,n in((36.95,7),(37.17,12),(37.4,16)): put('mus',b,pluck(m(D+n),2.4,1),.5,rev=.5)
+for i,(b,n) in enumerate(((38.5,12),(39,16),(39.5,14),(40,12),(40.75,7),(41.5,12))): put('mus',b,pluck(m(D+n),2.4,.7),.42-.03*i,pan=(-1)**i*.25,rev=.55)
+pt=T(4.6); put('mus',36.2,filt(sum(np.sin(2*np.pi*m(D+n)*pt*(1+dd)) for n in(-12,-5,0,4) for dd in(-.0015,.0015)),'low',1800)*np.sin(np.pi*np.minimum(1,pt/4.6))**.7*.05,1,rev=.5)
+for b,k in((36,Dm),(36.5,Ka),(36.75,Ka),(37,Tk),(37.5,Dm),(38,Tk),(38,Dm),(39,Tk),(39.5,Ka),(40,Dm)): put('drum',b,k,.6,rev=.3)
 # ---------- SFX on picture ----------
 W=lambda b,d,g=.5,pan=0,**k: put('sfx',b-d*2*k.get('peak',.6),whoosh(d,**k),g,pan,rev=.15)
 W(3.7,.9,.55); 
 for b in(5,7,9,10,11): W(b,.32,.5,pan=.2); put('sfx',b-.1,paper(.16),.35)
 W(12.6,.8,.5); put('sfx',12,boom(),.6,rev=.2)
 for i in range(5): put('sfx',13.2+(.1+i*.13 if i<4 else 0),pop(330+70*i),.4,pan=-.5+.25*i,rev=.2)
-for b in(14,15,16): put('sfx',b-.05,pop(880),.3,rev=.2); put('sfx',b-.08,whoosh(.18,600,7000),.25)
-for b in(15.8,18): t=T(.05); put('sfx',b,filt(noise(.05),'band',[1500,6000])*np.exp(-t*140),.9); put('sfx',b,pop(1500),.3)
+for b in(14,15): put('sfx',b-.05,pop(880),.3,rev=.2); put('sfx',b-.08,whoosh(.18,600,7000),.25)
+for b in(15,18): t=T(.05); put('sfx',b,filt(noise(.05),'band',[1500,6000])*np.exp(-t*140),.9); put('sfx',b,pop(1500),.3)
+for i,b in enumerate((16,17,18,19)): put('sfx',b,pop(m(D+12+(0,3,5,7)[i])),.45,pan=.45-.3*i,rev=.25,raw=True)
 W(19.35,.8,.7,lo=200); put('sfx',19.5,boom(),.55,rev=.25)
 sc=[0,1,3,5,7,8,10]
 for r in range(13): put('sfx',19.45+r*.1,pop(m(D+12+sc[r%7]+12*(r//7))),.3,pan=np.sin(r*1.7)*.6,rev=.3)
@@ -109,11 +116,11 @@ for i in range(21): put('sfx',32.15+1.35*(i/21)**.9,paper(.07,14),.55,pan=np.sin
 for i in range(21): put('sfx',33.85+i*.035,pop(m(D+12+[0,4,7][i%3]+12*(i//9))),.17,pan=np.cos(i*.3)*.6,rev=.3)   # 21 rays
 W(35.75,.7,.8,lo=250,peak=.85); put('sfx',36,boom(),.95,rev=.35); put('sfx',36,K,.9)
 # ---------- mix ----------
-env=np.ones(N+SR*4); kb=[b for b in np.arange(4,36) if full(b) or 32<=b<35]+[0,1,2,36]
+env=np.ones(N+SR*4); kb=[b if b<16 else b+4 for b in np.arange(4,36) if full(b) or 32<=b<35]+[0,1,2,40,16,17,18,19]
 for b in kb: i=int(b*.5*SR); t=T(.24); env[i:i+len(t)]=np.minimum(env[i:i+len(t)],.45+.55*(t/.24)**.7)
 ir=np.stack([noise(1.6),noise(1.6)],1)*np.exp(-T(1.6)*4.2)[:,None]; ir=np.stack([filt(ir[:,c],'band',[250,7000]) for c in(0,1)],1); ir/=np.sqrt((ir**2).sum(0))
 rev=np.stack([fftconvolve(bus['rev'][:,c],ir[:,c])[:N+SR*4] for c in(0,1)],1)
 mix=(bus['drum']*.8+(bus['mus']*.78+rev*.55)*env[:,None]+bus['sfx']*.62)[:N]
-mix=np.stack([filt(mix[:,c],'high',28) for c in(0,1)],1); mix=np.tanh(mix*1.05); f=int(.9*SR); mix[-f:]*=(np.cos(np.linspace(0,np.pi,f))*.5+.5)[:,None]
+mix=np.stack([filt(mix[:,c],'high',28) for c in(0,1)],1); mix=np.tanh(mix*1.05); f=int(1.4*SR); mix[-f:]*=(np.cos(np.linspace(0,np.pi,f))*.5+.5)[:,None]
 mix*=.89/np.abs(mix).max(); wavfile.write(sys.argv[1],SR,(mix*32767).astype(np.int16))
-for a in range(0,20,2): print(f'{a:2d}-{a+2}s rms {20*np.log10(np.sqrt((mix[a*SR:(a+2)*SR]**2).mean())+1e-9):.1f} dB')
+for a in range(0,24,2): print(f'{a:2d}-{a+2}s rms {20*np.log10(np.sqrt((mix[a*SR:(a+2)*SR]**2).mean())+1e-9):.1f} dB')
